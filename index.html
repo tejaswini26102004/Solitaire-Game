@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌸 Blossom Solitaire</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="custom-cursor">🌸</div>
+
+<div id="front-page">
+  <div class="front-petals">🌸🌷🌸🌷🌸🌷🌸🌷🌸</div>
+  <div class="front-box">
+    <div class="front-logo">🌸</div>
+    <h1 class="front-title">Blossom Solitaire</h1>
+    <p class="front-sub">by Tejaswini Sivasamy</p>
+    <div class="front-btns">
+      <button class="front-btn primary" onclick="startGame()"> Start Game</button>
+      <button class="front-btn" onclick="showStats()"> Statistics</button>
+    </div>
+  </div>
+  <div class="front-petals bottom">🌸🌷🌸🌷🌸🌷🌸🌷🌸</div>
+</div>
+
+<div id="stats-overlay">
+  <div class="overlay-box">
+    <h2>★ Your Statistics</h2>
+    <div class="stats-grid">
+      <div class="stat-item"><strong id="stat-played">0</strong><span>Games Played</span></div>
+      <div class="stat-item"><strong id="stat-won">0</strong><span>Games Won</span></div>
+      <div class="stat-item"><strong id="stat-best">--</strong><span>Best Score</span></div>
+      <div class="stat-item"><strong id="stat-moves">--</strong><span>Fewest Moves</span></div>
+    </div>
+    <button class="btn-big" onclick="hideStats()">Close 🌸</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">🌸 Blossom Solitaire <span>by Tejaswini Sivasamy</span></div>
+  <div class="stats">
+    <div class="pill">⏱ Timer<strong id="timer-display">00:00</strong></div>
+    <div class="pill">★ Score<strong id="score-display">0</strong></div>
+    <div class="pill">↩ Moves<strong id="moves-display">0</strong></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn" onclick="newGame()">🌷 New Game</button>
+    <button class="btn" onclick="undoMove()">↩ Undo</button>
+    <button class="btn" onclick="showHint()">💡 Hint</button>
+    <button class="btn danger" onclick="confirmRestart()">↺ Restart</button>
+    <button class="btn" id="fs-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+  </div>
+</header>
+
+<div id="game">
+  <div id="top-row">
+    <div class="slot" id="stock-slot" onclick="clickStock()">
+      <div id="stock-pile"></div>
+    </div>
+    <div class="slot" id="waste-slot" onclick="clickWaste()">
+      <div id="waste-area" style="position:relative; width:100%; aspect-ratio:5/7;"></div>
+    </div>
+    <div></div>
+    <div class="slot foundation" id="f0" onclick="clickFoundation(0)">
+      <div class="foundation-label">♠</div>
+    </div>
+    <div class="slot foundation" id="f1" onclick="clickFoundation(1)">
+      <div class="foundation-label">♥</div>
+    </div>
+    <div class="slot foundation" id="f2" onclick="clickFoundation(2)">
+      <div class="foundation-label">♣</div>
+    </div>
+    <div class="slot foundation" id="f3" onclick="clickFoundation(3)">
+      <div class="foundation-label">♦</div>
+    </div>
+  </div>
+
+  <div id="tableau">
+    <div class="tableau-col" id="t0" onclick="clickTableau(0)"></div>
+    <div class="tableau-col" id="t1" onclick="clickTableau(1)"></div>
+    <div class="tableau-col" id="t2" onclick="clickTableau(2)"></div>
+    <div class="tableau-col" id="t3" onclick="clickTableau(3)"></div>
+    <div class="tableau-col" id="t4" onclick="clickTableau(4)"></div>
+    <div class="tableau-col" id="t5" onclick="clickTableau(5)"></div>
+    <div class="tableau-col" id="t6" onclick="clickTableau(6)"></div>
+  </div>
+
+  <div style="text-align:center;">
+    <button id="auto-btn" onclick="autoComplete()">✨ Auto-Complete!</button>
+  </div>
+</div>
+
+<div id="overlay">
+  <div class="overlay-box">
+    <h2 id="overlay-title">🌸 You Won!</h2>
+    <p  id="overlay-msg">Congratulations, lovely!</p>
+    <button class="btn-big" onclick="newGame()"> Play Again</button>
+    <button class="btn-big" onclick="hideOverlay()">Close</button>
+  </div>
+</div>
+
+<div id="toast"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
